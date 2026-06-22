@@ -1,0 +1,55 @@
+local player = {
+    name = "Player",
+    jumps = 0,
+    speed = 10,
+    health = 100,
+    infJump = false,
+    speedBoost = false
+}
+
+local function showPanel()
+    print("=== Ultimate Panel ===")
+    print("Player: " .. player.name)
+    print("Health: " .. player.health)
+    print("Speed: " .. player.speed)
+    print("Infinite Jump: " .. tostring(player.infJump))
+    print("Speed Boost: " .. tostring(player.speedBoost))
+    print("1. Toggle Infinite Jump")
+    print("2. Toggle Speed Boost")
+    print("3. Heal Player")
+    print("4. Show Stats")
+end
+
+local function toggleInfJump()
+    player.infJump = not player.infJump
+    print("Infinite Jump: " .. tostring(player.infJump))
+end
+
+local function toggleSpeedBoost()
+    player.speedBoost = not player.speedBoost
+    if player.speedBoost then
+        player.speed = 25
+    else
+        player.speed = 10
+    end
+    print("Speed Boost: " .. tostring(player.speedBoost))
+end
+
+local function healPlayer()
+    player.health = 100
+    print("Player healed!")
+end
+
+local function showStats()
+    print("=== Stats ===")
+    print("Name: " .. player.name)
+    print("Health: " .. player.health)
+    print("Speed: " .. player.speed)
+    print("Jumps: " .. player.jumps)
+end
+
+showPanel()
+toggleInfJump()
+toggleSpeedBoost()
+healPlayer()
+showStats()
